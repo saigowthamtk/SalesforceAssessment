@@ -1,0 +1,49 @@
+<apex:page standardController="Contact" extensions="ContactExtension">
+    <apex:sectionHeader title="Contact Details" subtitle="{!Contact.Name}"/>
+    
+    <apex:form>
+        <apex:pageBlock title="Contact Information" mode="edit">
+            <apex:pageBlockButtons>
+                <apex:commandButton action="{!save}" value="Save"/>
+                <apex:commandButton action="{!cancel}" value="Cancel"/>
+            </apex:pageBlockButtons>
+            
+            <apex:pageBlockSection title="Basic Information" columns="2">
+                <apex:inputField value="{!Contact.FirstName}"/>
+                <apex:inputField value="{!Contact.LastName}"/>
+                <apex:inputField value="{!Contact.Email}"/>
+                <apex:inputField value="{!Contact.Phone}"/>
+                <apex:inputField value="{!Contact.Title}"/>
+                <apex:inputField value="{!Contact.Department}"/>
+            </apex:pageBlockSection>
+            
+            <apex:pageBlockSection title="Address Information" columns="1">
+                <apex:inputField value="{!Contact.MailingStreet}"/>
+                <apex:inputField value="{!Contact.MailingCity}"/>
+                <apex:inputField value="{!Contact.MailingState}"/>
+                <apex:inputField value="{!Contact.MailingPostalCode}"/>
+                <apex:inputField value="{!Contact.MailingCountry}"/>
+            </apex:pageBlockSection>
+            
+            <apex:pageBlockSection title="Additional Information" columns="2">
+                <apex:inputField value="{!Contact.AccountId}"/>
+                <apex:outputField value="{!Contact.CreatedDate}"/>
+                <apex:outputField value="{!Contact.LastModifiedDate}"/>
+            </apex:pageBlockSection>
+        </apex:pageBlock>
+        
+        <apex:pageBlock title="Related Cases" rendered="{!hasRelatedCases}">
+            <apex:pageBlockTable value="{!relatedCases}" var="case">
+                <apex:column>
+                    <apex:facet name="header">Case Number</apex:facet>
+                    <apex:outputLink value="/{!case.Id}">
+                        {!case.CaseNumber}
+                    </apex:outputLink>
+                </apex:column>
+                <apex:column value="{!case.Subject}"/>
+                <apex:column value="{!case.Status}"/>
+                <apex:column value="{!case.Priority}"/>
+            </apex:pageBlockTable>
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>
