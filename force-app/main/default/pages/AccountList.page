@@ -1,0 +1,39 @@
+<apex:page standardController="Account" recordSetVar="accounts">
+    <apex:sectionHeader title="Account List" />
+    
+    <apex:form>
+        <apex:pageBlock title="All Accounts">
+            <apex:pageBlockTable value="{!accounts}" var="acc">
+                <apex:column>
+                    <apex:facet name="header">Account Name</apex:facet>
+                    <apex:outputLink value="/{!acc.Id}">
+                        {!acc.Name}
+                    </apex:outputLink>
+                </apex:column>
+                
+                <apex:column value="{!acc.Industry}">
+                    <apex:facet name="header">Industry</apex:facet>
+                </apex:column>
+                
+                <apex:column value="{!acc.Rating}">
+                    <apex:facet name="header">Rating</apex:facet>
+                </apex:column>
+                
+                <apex:column value="{!acc.Phone}">
+                    <apex:facet name="header">Phone</apex:facet>
+                </apex:column>
+                
+                <apex:column value="{!acc.BillingCity}">
+                    <apex:facet name="header">City</apex:facet>
+                </apex:column>
+            </apex:pageBlockTable>
+            
+            <apex:panelGrid columns="2">
+                <apex:commandButton value="Previous" action="{!previous}" 
+                    disabled="{!NOT(hasPrevious)}" />
+                <apex:commandButton value="Next" action="{!next}" 
+                    disabled="{!NOT(hasNext)}" />
+            </apex:panelGrid>
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>
